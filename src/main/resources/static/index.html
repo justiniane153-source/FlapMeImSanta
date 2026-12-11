@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#092b43">
+  <title>Flap Me I'm Santa</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="snow" aria-hidden="true"></div>
+
+  <main class="game-shell" aria-label="Flap Me I'm Santa game">
+    <canvas id="game" width="960" height="540" aria-label="Game field"></canvas>
+
+    <div class="topbar" id="hud" hidden>
+      <div class="score-card"><span>Score</span><strong id="score">0</strong></div>
+      <div class="score-card gifts" id="gift-counter" hidden><span>🎁 Gifts</span><strong id="gift-count">0</strong></div>
+      <div class="audio-controls">
+        <div class="score-card"><span>Level</span><strong id="level">1</strong></div>
+        <button class="audio-button" id="music-toggle" type="button" aria-pressed="true" aria-label="Toggle background music">♫ Music: On</button>
+        <button class="audio-button" id="sfx-toggle" type="button" aria-pressed="true" aria-label="Toggle sound effects">🔔 FX: On</button>
+      </div>
+    </div>
+
+    <div class="powerup-controls" id="powerup-controls" hidden aria-label="Power-ups"></div>
+    <div class="powerup-feedback" id="powerup-feedback" hidden role="status" aria-live="polite"></div>
+    <div class="ready-hint" id="ready-hint" hidden>Tap or press Space to fly!</div>
+
+    <section class="screen" id="menu-screen">
+      <div class="panel">
+        <p class="eyebrow">North Pole flight school</p>
+        <svg class="sleigh-logo" viewBox="0 0 220 92" role="img" aria-label="Santa riding his sleigh">
+          <path d="M22 64h122l-9 13H40c-14 0-22-5-25-13h7Z" fill="#9b3029" stroke="#f1c66c" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M25 78c17 10 92 11 124 0" fill="none" stroke="#f1c66c" stroke-width="5" stroke-linecap="round"/>
+          <path d="m43 52 21 9 10-18 17 10 6-16 20 18" fill="none" stroke="#f1c66c" stroke-width="4" stroke-linecap="round"/>
+          <path d="M139 53c15-5 23-5 32 0m-10-2 2-17m0 0-8-10m8 10 10-10m-13 30 8 7 11-2" fill="none" stroke="#75452f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="164" cy="51" r="11" fill="#a96c45" stroke="#72432f" stroke-width="3"/>
+          <circle cx="169" cy="49" r="2" fill="#172b35"/>
+          <path d="M174 51h8l-5 5" fill="#d94a3f" stroke="#72432f" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M68 43c0-14 9-22 21-22s20 9 20 22v11H68Z" fill="#e44b49" stroke="#8f292b" stroke-width="3"/>
+          <circle cx="72" cy="55" r="7" fill="#fff" stroke="#cfe5ed" stroke-width="2"/>
+          <circle cx="103" cy="22" r="5" fill="#fff"/>
+          <circle cx="88" cy="38" r="12" fill="#f3bf98"/>
+          <path d="M76 37c1-14 22-18 27-4l-3 5-6-4-7 5-7-4-4 3Z" fill="#fff"/>
+          <path d="M82 49c5 7 15 7 20 0" fill="#fff" stroke="#d7a88f" stroke-width="2"/>
+          <path d="m47 51 9-11 10 11-10 9Z" fill="#28a579" stroke="#d8bf63" stroke-width="2"/>
+          <path d="m113 51 9-11 10 11-10 9Z" fill="#e2aa3a" stroke="#fff0bd" stroke-width="2"/>
+        </svg>
+        <h1 class="brand">FLAP ME<br>I'M <em>SANTA</em></h1>
+        <p class="instruction">Tap, click, or press <strong>Space</strong> to flap.<br>Fly between candy canes and grab the gifts!</p>
+        <div class="button-row">
+          <button class="action primary" id="start-button" type="button">Start Game</button>
+          <button class="action secondary" id="shop-button" type="button">Gift Shop</button>
+          <button class="action secondary" id="menu-sound-button" type="button">♫ Sound: On</button>
+        </div>
+        <p class="best-line">Personal best: <strong id="menu-best">0</strong></p>
+      </div>
+    </section>
+
+    <section class="screen" id="shop-screen" hidden>
+      <div class="panel shop-panel">
+        <p class="eyebrow">North Pole supply depot</p>
+        <h2 class="shop-title">Gift Shop</h2>
+        <p class="shop-balance">Your points: <strong id="shop-points">0</strong></p>
+        <p class="shop-instructions">Purchases go into your flight gear. Start a flight, then tap the power-up button to use one.</p>
+        <div class="shop-items">
+          <button class="shop-item" type="button" data-buy="boost"><span class="shop-icon" aria-hidden="true">⚡</span><span class="shop-copy"><strong>Speed Boost</strong><span>Fly faster for 6 seconds · 3 points</span></span></button>
+          <button class="shop-item" type="button" data-buy="skip"><span class="shop-icon" aria-hidden="true">⏭️</span><span class="shop-copy"><strong>Skip a Level</strong><span>Jump ahead one level and clear the path · 5 points</span></span></button>
+          <button class="shop-item" type="button" data-buy="bomb"><span class="shop-icon" aria-hidden="true">💣</span><span class="shop-copy"><strong>Ultimate Bomb</strong><span>Blast away the candy canes ahead · 4 points</span></span></button>
+          <button class="shop-item" type="button" data-buy="pass"><span class="shop-icon" aria-hidden="true">🍬</span><span class="shop-copy"><strong>Candy Cane Pass</strong><span>Fly through obstacles for 4 seconds · 3 points</span></span></button>
+          <button class="shop-item" type="button" data-buy="mystery"><span class="shop-icon" aria-hidden="true">🎁</span><span class="shop-copy"><strong>Mystery Gift Box</strong><span>Get a random power-up · 6 points</span></span></button>
+        </div>
+        <p class="shop-message" id="shop-message" role="status" aria-live="polite"></p>
+        <button class="action secondary" id="shop-back-button" type="button">Back to Menu</button>
+      </div>
+    </section>
+
+    <section class="screen" id="over-screen" hidden>
+      <div class="panel">
+        <p class="eyebrow">A little North Pole turbulence...</p>
+        <svg class="crash-art" viewBox="0 0 120 100" aria-hidden="true">
+          <path d="M17 43 60 17l43 26v43H17Z" fill="#d5aa72" stroke="#77501e" stroke-width="4" stroke-linejoin="round"/>
+          <path d="m17 43 43 27 43-27M17 86l43-30 43 30" fill="#efd5a1" stroke="#77501e" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M20 43 60 20l39 23" fill="none" stroke="#fff1cb" stroke-width="4"/>
+          <path d="M27 45h11v39H27Zm55 0h11v39H82Z" fill="#cf3e35"/>
+          <path d="M33 45v39m55-39v39" stroke="#f4d276" stroke-width="4"/>
+          <path d="M27 15c2-12 21-14 29-8 8-8 29-6 34 8l-3 18c-12-5-28-5-47-1l-14 5Z" fill="#e94d4c" stroke="#8f292b" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M27 30c15-8 43-9 64-2l1 11c-20-4-48-2-65 5Z" fill="#fff" stroke="#cce4ed" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="91" cy="31" r="8" fill="#fff" stroke="#cce4ed" stroke-width="3"/>
+        </svg>
+        <h2 class="crash-title">Santa Crashed!</h2>
+        <p class="crash-copy">Christmas is in crisis! Brush off the snow<br>and get back in the air.</p>
+        <div class="results">
+          <div class="result"><span>Final score</span><strong id="final-score">0</strong></div>
+          <div class="result"><span>High score</span><strong id="high-score">0</strong></div>
+        </div>
+        <div class="button-row">
+          <button class="action primary" id="restart-button" type="button">Fly Again</button>
+          <button class="action secondary" id="main-menu-button" type="button">Main Menu</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="game.js" defer></script>
+</body>
+</html>

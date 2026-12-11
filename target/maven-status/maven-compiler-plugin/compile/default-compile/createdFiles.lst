@@ -1,0 +1,12 @@
+com\santa\game\FlapSantaApplication.class
+com\santa\game\dto\GameDtos$BuyResponse.class
+com\santa\game\dto\GameDtos.class
+com\santa\game\service\GameService.class
+com\santa\game\dto\GameDtos$BuyRequest.class
+com\santa\game\dto\GameDtos$StateResponse.class
+com\santa\game\dto\GameDtos$UseRequest.class
+com\santa\game\dto\GameDtos$SoundRequest.class
+com\santa\game\repository\PlayerStateRepository.class
+com\santa\game\dto\GameDtos$RunResultRequest.class
+com\santa\game\controller\GameController.class
+com\santa\game\model\PlayerState.class

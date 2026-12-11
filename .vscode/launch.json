@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-FlapSantaApplication<com.santa-flap-santa>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.santa.game.FlapSantaApplication",
+            "projectName": "com.santa-flap-santa",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}
